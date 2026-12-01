@@ -28,7 +28,7 @@ ferroui-controls = { workspace = true }
 ferroui-controls-inking = { workspace = true }
 ferroui-markup-xaml = { workspace = true }
 ferroui-themes-winui = { workspace = true }
-ferroui-browser = { workspace = true }
+ferroui-browser = { workspace = true, features = ["skia"] }
 ferroui-fonts-inter = { workspace = true }
 ferroui-markup-xaml-winui = { workspace = true }
 wasm-bindgen = { workspace = true }
