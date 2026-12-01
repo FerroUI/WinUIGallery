@@ -108,9 +108,9 @@ dependencies = [
 
 [[package]]
 name = "crc32fast"
-version = "1.5.2"
+version = "1.5.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "01a7799fd6b852db0e61728dde9a204c423b44d689dbd432522543614b490e78"
+checksum = "fd9ae8fcb3ea71b0b26338b4ffb13006bb175de8fd07921089a906ce7e5e6945"
 dependencies = [
  "cfg-if",
 ]
@@ -134,9 +134,9 @@ dependencies = [
 
 [[package]]
 name = "either"
-version = "1.18.0"
+version = "1.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "252afb9ae5eaa683babdc6a068b3f5726eb19e05070c731f9b2a23a7c3e8ed34"
+checksum = "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be"
 
 [[package]]
 name = "equivalent"
@@ -146,9 +146,9 @@ checksum = "877a4ace8713b0bcf2a4e7eec82529c029f1d0619886d18145fea96c3ffe5c0f"
 
 [[package]]
 name = "errno"
-version = "0.3.14"
+version = "0.3.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
+checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
 dependencies = [
  "libc",
  "windows-sys",
@@ -156,14 +156,14 @@ dependencies = [
 
 [[package]]
 name = "ferroui-base"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "bitflags",
  "ferroui-build-scan",
+ "ferroui-ident-macros",
  "ferroui-system",
  "icu_locale_core",
  "libc",
- "paste",
  "rust_decimal",
  "rustc-hash",
  "smallvec",
@@ -173,7 +173,7 @@ dependencies = [
 
 [[package]]
 name = "ferroui-browser"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "ferroui-base",
  "ferroui-controls",
@@ -186,19 +186,20 @@ dependencies = [
 
 [[package]]
 name = "ferroui-build"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "ferroui-base",
  "ferroui-build-scan",
  "ferroui-markup-xaml-loader",
  "roxmltree",
  "serde_json",
+ "toml",
  "xamlx",
 ]
 
 [[package]]
 name = "ferroui-build-scan"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -207,7 +208,7 @@ dependencies = [
 
 [[package]]
 name = "ferroui-controls"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "bitflags",
  "ferroui-base",
@@ -219,8 +220,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "ferroui-controls-charts"
+version = "0.6.0"
+dependencies = [
+ "ferroui-base",
+ "ferroui-build-scan",
+ "ferroui-controls",
+]
+
+[[package]]
 name = "ferroui-controls-color-picker"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "ferroui-base",
  "ferroui-build",
@@ -229,8 +239,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "ferroui-controls-flip-view"
+version = "0.6.0"
+dependencies = [
+ "ferroui-base",
+ "ferroui-build",
+ "ferroui-controls",
+ "ferroui-markup-xaml",
+]
+
+[[package]]
+name = "ferroui-controls-icons"
+version = "0.6.0"
+dependencies = [
+ "ferroui-base",
+ "ferroui-build-scan",
+ "ferroui-controls",
+]
+
+[[package]]
 name = "ferroui-controls-inking"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "bitflags",
  "ferroui-base",
@@ -245,19 +274,28 @@ dependencies = [
 ]
 
 [[package]]
-name = "ferroui-controls-livecharts"
-version = "0.5.1-preview.1"
+name = "ferroui-controls-items-view"
+version = "0.6.0"
 dependencies = [
- "bitflags",
+ "ferroui-base",
+ "ferroui-build",
+ "ferroui-controls",
+ "ferroui-controls-repeater",
+ "ferroui-markup-xaml",
+]
+
+[[package]]
+name = "ferroui-controls-password-box"
+version = "0.6.0"
+dependencies = [
  "ferroui-base",
  "ferroui-build-scan",
  "ferroui-controls",
- "ferroui-livecharts",
 ]
 
 [[package]]
 name = "ferroui-controls-repeater"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "bitflags",
  "ferroui-base",
@@ -267,8 +305,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "ferroui-controls-split-menu"
+version = "0.6.0"
+dependencies = [
+ "ferroui-base",
+ "ferroui-build-scan",
+ "ferroui-controls",
+]
+
+[[package]]
+name = "ferroui-controls-teaching-tip"
+version = "0.6.0"
+dependencies = [
+ "ferroui-base",
+ "ferroui-build",
+ "ferroui-controls",
+ "ferroui-markup-xaml",
+]
+
+[[package]]
 name = "ferroui-dialogs"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "ferroui-base",
  "ferroui-build",
@@ -280,7 +337,7 @@ dependencies = [
 
 [[package]]
 name = "ferroui-fonts-inter"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "ferroui-base",
  "ferroui-controls",
@@ -289,7 +346,7 @@ dependencies = [
 
 [[package]]
 name = "ferroui-harfbuzz"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "ferroui-base",
  "ferroui-controls",
@@ -297,24 +354,19 @@ dependencies = [
 ]
 
 [[package]]
-name = "ferroui-livecharts"
-version = "0.5.1-preview.1"
-dependencies = [
- "ferroui-base",
- "ferroui-build-scan",
- "serde_json",
-]
+name = "ferroui-ident-macros"
+version = "0.6.0"
 
 [[package]]
 name = "ferroui-markup"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "ferroui-base",
 ]
 
 [[package]]
 name = "ferroui-markup-xaml"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "ferroui-base",
  "ferroui-build-scan",
@@ -325,20 +377,22 @@ dependencies = [
 
 [[package]]
 name = "ferroui-markup-xaml-loader"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "ferroui-base",
  "ferroui-build-scan",
  "ferroui-markup",
  "ferroui-markup-xaml",
+ "quote",
  "roxmltree",
+ "syn 2.0.119",
  "url",
  "xamlx",
 ]
 
 [[package]]
 name = "ferroui-markup-xaml-winui"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "ferroui-base",
  "ferroui-build-scan",
@@ -351,7 +405,7 @@ dependencies = [
 
 [[package]]
 name = "ferroui-media"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "ferroui-base",
  "ferroui-build-scan",
@@ -359,7 +413,7 @@ dependencies = [
 
 [[package]]
 name = "ferroui-media-apple"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "cc",
  "ferroui-base",
@@ -370,14 +424,14 @@ dependencies = [
 
 [[package]]
 name = "ferroui-media-camera"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "ferroui-media",
 ]
 
 [[package]]
 name = "ferroui-media-camera-apple"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "cc",
  "ferroui-media",
@@ -388,7 +442,7 @@ dependencies = [
 
 [[package]]
 name = "ferroui-media-camera-controls"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "ferroui-base",
  "ferroui-build-scan",
@@ -400,7 +454,7 @@ dependencies = [
 
 [[package]]
 name = "ferroui-media-camera-linux"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "cc",
  "ferroui-media",
@@ -413,7 +467,7 @@ dependencies = [
 
 [[package]]
 name = "ferroui-media-camera-windows"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "ferroui-media",
  "ferroui-media-camera",
@@ -425,7 +479,7 @@ dependencies = [
 
 [[package]]
 name = "ferroui-media-controls"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "ferroui-base",
  "ferroui-build-scan",
@@ -435,11 +489,12 @@ dependencies = [
 
 [[package]]
 name = "ferroui-media-linux"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "cc",
  "ferroui-base",
  "ferroui-media",
+ "ferroui-media-controls",
  "ferroui-media-opengl",
  "ferroui-opengl",
  "pkg-config",
@@ -447,7 +502,7 @@ dependencies = [
 
 [[package]]
 name = "ferroui-media-opengl"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "ferroui-base",
  "ferroui-media",
@@ -457,14 +512,14 @@ dependencies = [
 
 [[package]]
 name = "ferroui-media-video"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "ferroui-media",
 ]
 
 [[package]]
 name = "ferroui-media-video-apple"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "cc",
  "ferroui-media",
@@ -474,7 +529,7 @@ dependencies = [
 
 [[package]]
 name = "ferroui-media-video-controls"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "ferroui-base",
  "ferroui-build-scan",
@@ -485,7 +540,7 @@ dependencies = [
 
 [[package]]
 name = "ferroui-media-video-linux"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "ferroui-media",
  "ferroui-media-linux",
@@ -495,7 +550,7 @@ dependencies = [
 
 [[package]]
 name = "ferroui-media-video-windows"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "ferroui-media",
  "ferroui-media-opengl",
@@ -505,43 +560,43 @@ dependencies = [
 
 [[package]]
 name = "ferroui-media-windows"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "cc",
  "ferroui-base",
  "ferroui-media",
+ "ferroui-media-controls",
  "ferroui-media-opengl",
  "ferroui-opengl",
 ]
 
 [[package]]
 name = "ferroui-metal"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "ferroui-base",
 ]
 
 [[package]]
 name = "ferroui-microcom"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "uuid",
 ]
 
 [[package]]
 name = "ferroui-opengl"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "ferroui-base",
  "ferroui-build-scan",
  "ferroui-controls",
  "libc",
- "paste",
 ]
 
 [[package]]
 name = "ferroui-remote-protocol"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "ferroui-system",
  "uuid",
@@ -549,7 +604,7 @@ dependencies = [
 
 [[package]]
 name = "ferroui-skia"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "cc",
  "ferroui-base",
@@ -559,18 +614,21 @@ dependencies = [
  "ferroui-vulkan",
  "skia-bindings",
  "skia-safe",
-]
-
-[[package]]
-name = "ferroui-system"
-version = "0.5.1-preview.1"
-dependencies = [
  "smallvec",
 ]
 
 [[package]]
+name = "ferroui-system"
+version = "0.6.0"
+dependencies = [
+ "icu_locale_core",
+ "smallvec",
+ "url",
+]
+
+[[package]]
 name = "ferroui-themes-winui"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "ferroui-base",
  "ferroui-build",
@@ -583,7 +641,7 @@ dependencies = [
 
 [[package]]
 name = "ferroui-vulkan"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "ash",
  "ferroui-base",
@@ -591,7 +649,7 @@ dependencies = [
 
 [[package]]
 name = "ferroui-win32"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "bitflags",
  "ferroui-base",
@@ -606,9 +664,9 @@ dependencies = [
 
 [[package]]
 name = "filetime"
-version = "0.2.29"
+version = "0.2.30"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5c287a33c7f0a620c38e641e7f60827713987b3c0f26e8ddc9462cc69cf75759"
+checksum = "e1255e7a9f1902190d4c10a75f2f7f495d3d3ce13e9ba26e6c48683a0f4dbed7"
 dependencies = [
  "cfg-if",
  "libc",
@@ -622,9 +680,9 @@ checksum = "aedcfb3409746eddb02b9e19ebda1c3394f759a152e48ee875a0844d1b955484"
 
 [[package]]
 name = "flate2"
-version = "1.1.10"
+version = "1.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6e634e2e0ebac1ee034020da1ca582e17ffe4e0f5e985823721e168928136dcb"
+checksum = "626d4928326b646e70f65ed36fc7cf9f206bdb68a0019ee7c6b4709da4e084c4"
 dependencies = [
  "crc32fast",
  "miniz_oxide",
@@ -869,9 +927,9 @@ checksum = "47d9d19d1d6efa0109d2f65ff4c85cddd50bd572e5a00127ab10987290bcefae"
 
 [[package]]
 name = "log"
-version = "0.4.34"
+version = "0.4.35"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f9f8bd3e56ce4dfc153cf470fffbfa98c7620958b312ca5c3a4b8d5181fd13c6"
+checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
 name = "memchr"
@@ -881,7 +939,7 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 
 [[package]]
 name = "microcom-codegen"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 
 [[package]]
 name = "minimal-lexical"
@@ -950,12 +1008,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
-name = "paste"
-version = "1.0.15"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "57c0d7b74b563b49d38dae00a0c37d4d6de9b432382b2892f0574ddcae73fd0a"
-
-[[package]]
 name = "percent-encoding"
 version = "2.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1018,9 +1070,9 @@ dependencies = [
 
 [[package]]
 name = "regex"
-version = "1.13.1"
+version = "1.13.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f020237b6c8eed93db2e2cb53c00c60a8e1bc73da7d073199a1180401450218d"
+checksum = "9807af0e638c12e753aa1b4e601791bf2a8f71274023c8bbeec12fc149950857"
 dependencies = [
  "aho-corasick",
  "memchr",
@@ -1030,9 +1082,9 @@ dependencies = [
 
 [[package]]
 name = "regex-automata"
-version = "0.4.18"
+version = "0.4.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ad8553b9b26413251cbf30e620595c7a41b3887f03da04579c0e6b0d6a06b4b2"
+checksum = "41d60ef07df457506a0a1a2073112eb4aae5733dbd2813c3da77d1b0fd441158"
 dependencies = [
  "aho-corasick",
  "memchr",
@@ -1041,9 +1093,9 @@ dependencies = [
 
 [[package]]
 name = "regex-syntax"
-version = "0.8.11"
+version = "0.8.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d6f6ff9a378485b298a5286656da665ba74413d36db0979633275d2e708145d4"
+checksum = "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
 
 [[package]]
 name = "roxmltree"
@@ -1069,9 +1121,9 @@ checksum = "6b1e7f9a428571be2dc5bc0505c13fb6bf936822b894ec87abf8a08a4e51742d"
 
 [[package]]
 name = "rustix"
-version = "1.1.5"
+version = "1.1.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "891efababe418670775f199f0d233d84843c227a0949a883ce15b37c78d6629d"
+checksum = "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa"
 dependencies = [
  "bitflags",
  "errno",
@@ -1536,14 +1588,20 @@ checksum = "23b97319f7b8343df12cc98938e5c3eb436064524c8d2b4e30a1d3a36eecdf81"
 
 [[package]]
 name = "winui-gallery"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "ferroui-base",
  "ferroui-controls",
+ "ferroui-controls-charts",
  "ferroui-controls-color-picker",
+ "ferroui-controls-flip-view",
+ "ferroui-controls-icons",
  "ferroui-controls-inking",
- "ferroui-controls-livecharts",
+ "ferroui-controls-items-view",
+ "ferroui-controls-password-box",
  "ferroui-controls-repeater",
+ "ferroui-controls-split-menu",
+ "ferroui-controls-teaching-tip",
  "ferroui-markup-xaml",
  "ferroui-markup-xaml-loader",
  "ferroui-markup-xaml-winui",
@@ -1589,16 +1647,16 @@ checksum = "3ad82d2a33cdc9674dc7465672f271e096168fcdbe0f799d9e6db8c5892679dc"
 
 [[package]]
 name = "xamlx"
-version = "0.5.1-preview.1"
+version = "0.6.0"
 dependencies = [
  "roxmltree",
 ]
 
 [[package]]
 name = "xattr"
-version = "1.6.1"
+version = "1.7.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "32e45ad4206f6d2479085147f02bc2ef834ac85886624a23575ae137c8aa8156"
+checksum = "963d6fab92d5504b971dc8bd90ca743c2575e590bc8071ea5bc571598667ae08"
 dependencies = [
  "libc",
  "rustix",
@@ -1684,9 +1742,9 @@ dependencies = [
 
 [[package]]
 name = "zlib-rs"
-version = "0.6.8"
+version = "0.6.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b268e58e7c693d7c271f93ffc4ba3b380412554231c85bf61ca7af91042a4112"
+checksum = "aa76918995d776d9dd34d371030be228d021137449771493d56e29f77e4148ac"
 
 [[package]]
 name = "zmij"
