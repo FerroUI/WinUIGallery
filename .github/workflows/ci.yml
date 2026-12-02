@@ -27,3 +27,6 @@ jobs:
       test: |
         -p winui-gallery-browser
       browser-package: winui-gallery-browser
+      # GitHub Pages compresses with gzip only: the module is published as brotli and decoded by the
+      # loader of the page (FerroUI/docs/apps.md, "Brotli for GitHub Pages").
+      browser-brotli: true
