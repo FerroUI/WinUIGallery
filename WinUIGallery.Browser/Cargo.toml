@@ -28,7 +28,8 @@ ferroui-controls = { workspace = true }
 ferroui-controls-inking = { workspace = true }
 ferroui-markup-xaml = { workspace = true }
 ferroui-themes-winui = { workspace = true }
-ferroui-browser = { workspace = true, features = ["skia"] }
+ferroui-browser = { workspace = true, default-features = false, features = ["progpu"] }
+ferroui-progpu = { workspace = true }
 # The Inter faces as files of the site that the loader fetches beside the module and registers
 # before the start (FerroUI/docs/apps.md, section 5). Every weight: the gallery's pages name Light.
 ferroui-fonts-inter = { workspace = true, features = ["separate-assets"] }

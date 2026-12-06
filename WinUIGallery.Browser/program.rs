@@ -83,7 +83,9 @@ pub fn run_main(href: &str) {
     use ferroui_controls::{AppBuilder, Control, TextBlock};
     use ferroui_fonts_inter::AppBuilderExtension;
     use ferroui_markup_xaml_winui::WinUIXamlOptions;
+    use ferroui_progpu::ProGpuApplicationExtensions;
 
+    ferroui_browser::register_progpu_renderer(|builder| builder.use_progpu());
     let mut options = BrowserPlatformOptions::default();
     if query_value(href, "RenderingMode") == Some("Software2D") {
         options.rendering_mode = vec![BrowserRenderingMode::Software2D];
